@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Habit Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #aee1f9, #fceff9);
+      background-size: cover;
+      overflow-x: hidden;
+      animation: backgroundFade 20s infinite alternate;
+    }
+
+    @keyframes backgroundFade {
+      0% { background-position: top; }
+      100% { background-position: bottom; }
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      animation: floatIn 1s ease-out;
+    }
+
+    @keyframes floatIn {
+      0% {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: #ff6f61;
+      text-shadow: 1px 1px #ffd700;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+      font-size: 1em;
+    }
+
+    .yes-no-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .yes-no-option {
+      flex: 1;
+      padding: 12px 0;
+      text-align: center;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      background: linear-gradient(145deg, #f0f0f0, #ffffff);
+    }
+
+    .yes-no-option:hover {
+      background-color: #fef4c5;
+    }
+
+    .yes-no-group input[type="radio"] {
+      display: none;
+    }
+
+    .yes-no-group input[type="radio"]:checked + label {
+      background-color: #ffdf70;
+      color: #000;
+      border-color: #ff9800;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      border: none;
+      color: #000;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      transform: scale(1.03);
+    }
+
+    .output {
+      margin-top: 30px;
+      background: #d1f5d3;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px dashed #6abf69;
+      white-space: pre-wrap;
+    }
+
+    .illustration {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .illustration img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📝 Daily Habit Tracker</h2>
+    <form id="dailyForm">
+
+      <label>⏰ Wake up time:</label>
+      <input type="time" name="wakeTime" required>
+
+      <label>🛁 Did you take a bath?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="bathYes" name="bath" value="1" required>
+        <label for="bathYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="bathNo" name="bath" value="0">
+        <label for="bathNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>🙏 Morning prayer?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="prayerYes" name="prayerMorning" value="1" required>
+        <label for="prayerYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="prayerNo" name="prayerMorning" value="0">
+        <label for="prayerNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>🍳 Had breakfast?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="breakfastYes" name="breakfast" value="1" required>
+        <label for="breakfastYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="breakfastNo" name="breakfast" value="0">
+        <label for="breakfastNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>📅 Day type:</label>
+      <select name="dayType" required>
+        <option value="">Select</option>
+        <option value="1">Working</option>
+        <option value="0">Holiday</option>
+      </select>
+
+      <label>📚 Study before lunch (in hours):</label>
+      <input type="number" step="0.5" name="studyBeforeLunch">
+
+      <label>📚 Study after lunch (in hours):</label>
+      <input type="number" step="0.5" name="studyAfterLunch">
+
+      <label>💪 Exercise (in hours):</label>
+      <input type="number" step="0.5" name="exerciseDuration">
+
+      <label>🕌 Evening prayer?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="prayerEveningYes" name="prayerEvening" value="1" required>
+        <label for="prayerEveningYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="prayerEveningNo" name="prayerEvening" value="0">
+        <label for="prayerEveningNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>🍪 Had snacks?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="snacksYes" name="snacks" value="1" required>
+        <label for="snacksYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="snacksNo" name="snacks" value="0">
+        <label for="snacksNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>📖 Study after snacks (in hours):</label>
+      <input type="number" step="0.5" name="studyAfterSnack">
+
+      <label>🍽️ Had dinner?</label>
+      <div class="yes-no-group">
+        <input type="radio" id="dinnerYes" name="dinner" value="1" required>
+        <label for="dinnerYes" class="yes-no-option">Yes</label>
+        <input type="radio" id="dinnerNo" name="dinner" value="0">
+        <label for="dinnerNo" class="yes-no-option">No</label>
+      </div>
+
+      <label>📱 Social media usage (in hours):</label>
+      <input type="number" step="0.5" name="socialMedia">
+
+      <label>👪 Talked with parents (in minutes):</label>
+      <input type="number" name="talkedWithParents">
+
+      <label>🌙 Sleep time:</label>
+      <input type="time" name="sleepTime" required>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="result" class="output" style="display:none;"></div>
+
+    <div class="illustration">
+      <img src="https://cdn.pixabay.com/photo/2021/05/01/08/20/family-6217505_960_720.png" alt="Family illustration" />
+    </div>
+  </div>
+
+  <script>
+  const form = document.getElementById('dailyForm');
+  const resultBox = document.getElementById('result');
+
+  function convertToMinutes(timeStr) {
+    const [hh, mm] = timeStr.split(":").map(Number);
+    return hh * 60 + mm;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    const formData = {};
+    data.forEach((value, key) => formData[key] = value);
+
+    // Compute derived values
+    formData.wakeMinutes = convertToMinutes(formData.wakeTime);
+    formData.sleepMinutes = convertToMinutes(formData.sleepTime);
+    formData.totalStudyMinutes =
+      (parseFloat(formData.studyBeforeLunch || 0) +
+       parseFloat(formData.studyAfterLunch || 0) +
+       parseFloat(formData.studyAfterSnack || 0)) * 60;
+
+    // Send to server
+    try {
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+      resultBox.style.display = 'block';
+      resultBox.textContent = "🎯 Predicted Performance: " + result.predictedLabel;
+    } catch (error) {
+      console.error("❌ Error:", error);
+      resultBox.style.display = 'block';
+      resultBox.textContent = "Something went wrong. Please try again.";
+    }
+  });
+</script>
+
+</body>
+</html>
